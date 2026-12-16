@@ -38,6 +38,10 @@ flowchart LR
 
 **In words:** `App → RHBK Route → mTLS IngressController (HAProxy terminates mTLS) → reencrypt → Keycloak Service → Keycloak pods`.
 
+> 📘 **Want the how & why rather than the how-to?** See [`Documentation.md`](./Documentation.md) for a
+> technical deep dive into the mTLS flow — the two TLS segments, the certificate's journey from TLS
+> handshake to HTTP header, the trust relationships, and the failure modes.
+
 ---
 
 ## 📑 Table of Contents
@@ -50,6 +54,7 @@ flowchart LR
 - [Part 3 — mTLS Configuration on Keycloak](#-part-3--mtls-configuration-on-keycloak)
 - [Part 4 — Testing](#-part-4--testing)
 - [Troubleshooting](#-troubleshooting)
+- [Technical Deep Dive](#-technical-deep-dive)
 - [References](#-references)
 
 ---
@@ -283,6 +288,19 @@ oc patch keycloak keycloak-instance -n rhbk --type=json -p '[
   {"op": "add", "path": "/spec/additionalOptions/-", "value": {"name": "log-level", "value": "INFO,org.keycloak.authentication.authenticators.client:debug"}}
 ]'
 ```
+
+---
+
+## 🧠 Technical Deep Dive
+
+For a conceptual walkthrough of **how the mTLS flow actually works** — rather than the step-by-step
+deployment above — see [**`Documentation.md`**](./Documentation.md). It covers:
+
+- Why mTLS is terminated at HAProxy (not Keycloak) and why the policy is `Optional`.
+- The two TLS segments created by `reencrypt`, and the three trust relationships that must line up.
+- The certificate's journey from TLS handshake → `x-ssl-client-der` header → Keycloak client match.
+- Why the `routing: rhbk-mtls` label must appear in four places.
+- A failure-mode table mapping symptoms to root causes.
 
 ---
 
