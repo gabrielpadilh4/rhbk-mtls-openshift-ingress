@@ -31,7 +31,7 @@ spec:
     annotations:
       route.openshift.io/termination: reencrypt
     labels:
-      ingress: keycloak-ingresscontroller-mtls
+      routing: rhbk-mtls
   hostname:
     # change to your hostname
     hostname: rhbk.corp.local

@@ -6,7 +6,7 @@ metadata:
   annotations:
     route.openshift.io/termination: reencrypt
   labels:
-    ingress: keycloak-ingresscontroller-mtls
+    routing: rhbk-mtls
     app: keycloak
 spec:
   # change to match your hostname defined in the Keycloak CR

@@ -24,4 +24,4 @@ spec:
   name: rhbk-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: rhbk-operator.v26.6.9-opr.1
+  startingCSV: rhbk-operator.v26.6.10-opr.1

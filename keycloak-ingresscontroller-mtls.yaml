@@ -7,7 +7,7 @@ spec:
   domain: corp.local
   routeSelector:
     matchLabels:
-      ingress: keycloak-ingresscontroller-mtls
+      routing: rhbk-mtls
   clientTLS:
     clientCertificatePolicy: Optional
     clientCA:
