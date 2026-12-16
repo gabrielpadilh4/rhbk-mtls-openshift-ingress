@@ -1,0 +1,42 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: keycloak-instance
+  labels:
+    app: sso
+spec:
+  instances: 1
+  db:
+    vendor: postgres
+    host: postgres-db
+    usernameSecret:
+      name: keycloak-db-secret
+      key: username
+    passwordSecret:
+      name: keycloak-db-secret
+      key: password
+  resources:
+    requests:
+      memory: '700Mi'
+    limits:
+      memory: '1500Mi'
+  http:
+    annotations:
+      # Instructs OpenShift to generate a trusted TLS secret for the Keycloak Service using Openshift internal CA
+      service.alpha.openshift.io/serving-cert-secret-name: svc-tls-secret
+    tlsSecret: svc-tls-secret
+  ingress:
+    enabled: true
+    className: openshift-default
+    annotations:
+      route.openshift.io/termination: reencrypt
+    labels:
+      ingress: keycloak-ingresscontroller-mtls
+  hostname:
+    # change to your hostname
+    hostname: rhbk.corp.local
+  proxy:
+    headers: xforwarded
+  # Initialized as an empty list so the mTLS `oc patch --type=json` append
+  # operations (path: /spec/additionalOptions/-) have an existing array to target.
+  additionalOptions: []

@@ -1,0 +1,14 @@
+apiVersion: operator.openshift.io/v1
+kind: IngressController
+metadata:
+  name: keycloak-ingresscontroller-mtls
+spec:
+  # change to your domain
+  domain: corp.local
+  routeSelector:
+    matchLabels:
+      ingress: keycloak-ingresscontroller-mtls
+  clientTLS:
+    clientCertificatePolicy: Optional
+    clientCA:
+      name: keycloak-ingress-mtls-certs

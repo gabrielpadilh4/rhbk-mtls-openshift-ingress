@@ -1,0 +1,23 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: keycloak-route
+  namespace: rhbk
+  annotations:
+    route.openshift.io/termination: reencrypt
+  labels:
+    ingress: keycloak-ingresscontroller-mtls
+    app: keycloak
+spec:
+  # change to match your hostname defined in the Keycloak CR
+  host: rhbk.corp.local
+  to:
+    kind: Service
+    name: keycloak-instance-service
+    weight: 100
+  port:
+    targetPort: https
+  tls:
+    termination: reencrypt
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
